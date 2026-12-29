@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Fridays</title>
+<meta name="description" content="A night of worship and the preached word on the first Friday of every month at Neighbors and Nations Church, starting February 5, 2027.">
+<meta property="og:title" content="First Fridays">
+<meta property="og:description" content="Worship and the preached word, first Friday of every month at Neighbors and Nations Church. Starts February 5, 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f4,#140609);--ink:light-dark(#1d0a10,#f6ece8);--wine:#4a0f22;--wine2:light-dark(#f3e4e6,#2a0a13);--line:light-dark(#e4d3d6,#3d1a24);--acc:#ff6b4a;--mute:light-dark(#6d5359,#c3a8ae);--edge:light-dark(#4a0f22,#7a2a3f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--wine);color:#fbeee9;padding:40px 0 0}
+header h1{font-size:clamp(36px,7vw,52px)}
+header .lede{max-width:62ch;margin:12px 0 0;color:#f0d6d0;font-size:18px}
+.where{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-weight:600}
+.where span{color:var(--acc)}
+.heart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:30px;border-top:1px solid #6e2a3c}
+@media(max-width:700px){.heart{grid-template-columns:minmax(0,1fr)}}
+.heart div{padding:18px 20px 22px 0}
+.heart b{display:block;color:var(--acc);font-size:20px;font-weight:800}
+.heart p{margin:4px 0 0;color:#f0d6d0;font-size:15px}
+.revival{background:var(--acc);color:#1d0a10}
+.revival .wrap{padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+.revival h2{font-size:clamp(24px,4vw,32px)}
+.revival p{margin:0;max-width:70ch;font-size:16px}
+main{padding:32px 0 56px}
+nav.scroll{display:flex;gap:8px;margin-bottom:24px}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:600;font-size:15px}
+nav a:hover{border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.next{background:var(--wine2);border-radius:18px;padding:24px;align-self:start}
+.tag{display:inline-block;background:var(--acc);color:#1d0a10;font-weight:700;font-size:13px;padding:3px 10px;border-radius:99px}
+.next h2{font-size:clamp(30px,5vw,44px);margin:12px 0 4px}
+.sub{color:var(--mute);font-size:15px}
+.roles{display:grid;gap:14px;margin-top:20px}
+.role h3{font-size:15px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.role h3 b{color:var(--mute);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:99px;font-size:14px}
+.chip.me{border-color:var(--acc);font-weight:700}
+.chip.lead{background:var(--wine);color:#fbeee9;border-color:var(--wine)}
+.empty{color:var(--mute);font-size:14px;margin:0}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pick button{padding:8px 12px;min-height:40px;font-size:14px}
+.pick button[aria-pressed=true]{background:var(--wine);color:#fbeee9;border-color:var(--wine)}
+form{border:2px solid var(--edge);border-radius:18px;padding:24px;display:grid;gap:18px;align-content:start}
+form h2{font-size:30px}
+form .intro{margin:-8px 0 0;color:var(--mute);font-size:15px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font-weight:700;font-size:16px;margin-bottom:8px;padding:0}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+.hint{font-weight:400;color:var(--mute);font-size:13px}
+select,input,textarea{font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+textarea{min-height:78px;resize:vertical}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.opts label{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:600;cursor:pointer;min-height:44px}
+.opts input{width:20px;height:20px;min-height:0;accent-color:var(--acc);margin:0;flex:none}
+.opts label:has(input:checked){border-color:var(--acc);background:var(--wine2)}
+.more{background:var(--wine2);border-radius:14px;padding:16px;display:grid;gap:12px}
+.more h3{font-size:18px}
+.more[hidden]{display:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.private{font-size:13px;color:var(--mute);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 18px;min-height:44px;cursor:pointer;background:var(--acc);color:#1d0a10}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.msg{font-size:15px;color:var(--mute);min-height:1.4em;margin:0}
+section.band{margin-top:48px}
+section.band>h2{font-size:32px;margin-bottom:6px}
+section.band>p{margin:0 0 16px;color:var(--mute)}
+.night{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;border-top:1px solid var(--line);padding:16px 0}
+@media(max-width:640px){.night{grid-template-columns:minmax(0,1fr)}}
+.night .d{font-weight:800;font-size:22px;line-height:1.1}
+.night .d small{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--wine2);margin-top:8px}
+.bar i{display:block;height:100%}
+.count{font-size:14px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-bottom:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start}
+.card h3{font-size:19px}
+.card .k{font-size:13px;color:var(--mute);font-weight:600}
+.card p{margin:0;font-size:15px}
+.card blockquote{margin:0;padding-left:12px;border-left:3px solid var(--acc);font-size:15px}
+.card .ct{font-size:13px;background:var(--wine2);padding:6px 10px;border-radius:8px}
+footer{background:var(--wine);color:#f0d6d0;padding:28px 0;font-size:15px}
+footer b{color:#fbeee9}
+main.wrap{padding-top:28px;padding-bottom:56px}
+.wide{border:2px solid var(--edge);border-radius:18px;padding:24px;display:grid;gap:18px}
+.vision{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.vision div{background:var(--wine2);border-radius:14px;padding:18px}
+.vision h3{font-size:19px;margin-bottom:6px}.vision p{margin:0;font-size:15px}
+section{scroll-margin-top:16px}nav.scroll{flex-wrap:wrap}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.check{display:flex;align-items:center;gap:10px}
+.check input{width:20px;height:20px;min-height:0;accent-color:var(--acc)}
+[hidden]{display:none!important}.done{opacity:.6}
+button.small{min-height:40px;padding:8px 12px;font-size:14px}
+#host h3{font-size:22px;margin:20px 0 10px}
+.wide .private,.wide .msg{margin:0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>First Fridays</h1>
+  <p class="lede">A night of worship and the preached word on the first Friday of every month. We come to meet the Lord personally, to be with Him, and then to go and live out what He says.</p>
+  <div class="where"><div><span>Where</span> Neighbors and Nations Church</div><div><span>When</span> First Friday of every month, starting February 5, 2027</div></div>
+  <div class="heart">
+    <div><b>Encounter</b><p>Meeting the Lord for yourself, not watching someone else meet Him.</p></div>
+    <div><b>Fellowship</b><p>Unhurried time with Him. Nothing to perform, nothing to achieve.</p></div>
+    <div><b>Go and do</b><p>Carrying out what He said and living out our faith.</p></div>
+  </div>
+</div></header>
+<div class="revival"><div class="wrap">
+  <h2>Praying for revival</h2>
+  <p>We are asking God to move in our city: hearts turned back to Him, lives changed, and people sent out. Whatever part you carry, you're part of asking for that.</p>
+</div></div>
+
+<main class="wrap">
+  <nav class="scroll" aria-label="Sections"><a href="#vision">Vision</a><a href="#plug">Plug in</a><a href="#groups">Bring a group</a><a href="#signin">Sign-in sheet</a><a href="#nights-band">Every night</a><a href="#people-band">Who's plugged in</a><a href="#ask">Ask Ivan</a><a href="#host">Host login</a></nav>
+
+  <section id="vision" style="margin-bottom:32px">
+    <h2 style="font-size:32px;margin-bottom:14px">The vision</h2>
+    <div class="vision">
+      <div><h3>Set apart to meet with God</h3><p>Worship teams come together at Neighbors and Nations for a night given to the presence of God. It isn't a showcase or a concert.</p></div>
+      <div><h3>Organic, but led</h3><p>Ivan hosts, teaches and leads the time unless a night says otherwise. The worship teams choose the songs together. There is a flow, and it can move as the Lord leads.</p></div>
+      <div><h3>Toward obedience</h3><p>We don't want to stop at "that was amazing." What we hear in His presence is meant to be carried out and done.</p></div>
+      <div><h3>The first message</h3><p>Preparing for the King's coming and living in light of it, from the parables of the minas (Luke 19) and the talents (Matthew 25).</p></div>
+      <div><h3>1040 Coffee</h3><p>1040 Coffee is exploring a coffee bar for these nights. If you'd like to serve, choose Coffee and hospitality when you plug in.</p></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <article class="next" aria-live="polite">
+      <div id="next"></div>
+      <div class="pick" id="pick" aria-label="Choose a night to view"></div>
+    </article>
+    <form id="plug" novalidate>
+      <h2>Plug in</h2>
+      <p class="intro">Tell us where you'd like to serve and what you'd bring. Come back on this same phone or computer to update it.</p>
+
+      <label>Your name
+        <input id="name" maxlength="60" autocomplete="name" required>
+      </label>
+
+      <label>Church or ministry you're part of
+        <input id="church" maxlength="80" autocomplete="organization">
+      </label>
+
+      <fieldset>
+        <legend>Where you'd like to serve</legend>
+        <div class="opts" id="areas"></div>
+      </fieldset>
+
+      <div class="more" id="m-worship" hidden>
+        <h3>Worship</h3>
+        <div class="two">
+          <label>Your part
+            <select id="w-part"><option value="">Choose one</option><option>Leading worship</option><option>Vocals</option><option>Instrument</option><option>Bringing a full team</option></select>
+          </label>
+          <label>Instrument or voice part
+            <input id="w-inst" maxlength="60" placeholder="Acoustic guitar, keys, alto">
+          </label>
+        </div>
+        <label>Team or church you'd come with <span class="hint">If you're bringing people</span>
+          <input id="w-team" maxlength="80">
+        </label>
+        <label>Songs you'd bring
+          <textarea id="w-songs" maxlength="400" placeholder="One per line"></textarea>
+        </label>
+      </div>
+
+      <div class="more" id="m-preach" hidden>
+        <h3>Preaching and teaching</h3>
+        <label>A passage or burden on your heart
+          <textarea id="p-word" maxlength="400" placeholder="What you sense the Lord wants to say to the room"></textarea>
+        </label>
+        <div class="two">
+          <label>How long you'd share
+            <select id="p-len"><option value="">Choose one</option><option>A short word (5 to 10 min)</option><option>A message (20 to 30 min)</option><option>Either</option></select>
+          </label>
+          <label>Where you've preached or taught <span class="hint">Optional</span>
+            <input id="p-exp" maxlength="120">
+          </label>
+        </div>
+      </div>
+
+      <div class="more" id="m-prayer" hidden>
+        <h3>Prayer</h3>
+        <label>What you sense to pray for
+          <textarea id="pr-for" maxlength="300"></textarea>
+        </label>
+      </div>
+
+      <div class="more" id="m-coffee" hidden>
+        <h3>Coffee and hospitality</h3>
+        <label>What you could offer <span class="hint">1040 is exploring a coffee bar for these nights</span>
+          <textarea id="c-offer" maxlength="300" placeholder="Serving coffee, baking, greeting, a coffee cart"></textarea>
+        </label>
+      </div>
+
+      <div class="more" id="m-other" hidden>
+        <h3>Setup, sound and slides</h3>
+        <label>What you're good at
+          <input id="o-skill" maxlength="120" placeholder="Running sound, ProPresenter, setting up chairs">
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>Nights you can make</legend>
+        <div class="opts" id="nightOpts"></div>
+      </fieldset>
+
+      <label>Your heart for revival <span class="hint">What you're believing God for in these nights. Everyone on this page can read it.</span>
+        <textarea id="heart" maxlength="600"></textarea>
+      </label>
+
+      <label>Phone or email
+        <input id="contact" maxlength="100" autocomplete="email">
+      </label>
+      <p class="private">Only the host sees your phone or email. Everything else you enter here is visible to everyone on the page.</p>
+
+      <div class="btns">
+        <button type="submit" id="save">Save</button>
+        <button type="button" class="ghost" id="drop" hidden>Remove my sign-up</button>
+      </div>
+      <p class="msg" id="msg"></p>
+    </form>
+  </div>
+
+  <section class="band" id="groups">
+    <h2>Bring a group</h2>
+    <p>Coming as a worship team, small group, youth group or church? Register once for everyone.</p>
+    <form id="groupForm" novalidate>
+      <div class="two">
+        <label>Group name<input id="g-name" maxlength="80"></label>
+        <label>Leader's name<input id="g-leader" maxlength="60" autocomplete="name"></label>
+        <label>Church or ministry<input id="g-church" maxlength="80"></label>
+        <label>About how many people<input id="g-size" type="number" inputmode="numeric" min="1" max="500"></label>
+      </div>
+      <fieldset><legend>Where your group would like to serve</legend><div class="opts" id="gAreas"></div></fieldset>
+      <fieldset><legend>Nights your group can make</legend><div class="opts" id="gNights"></div></fieldset>
+      <label>Names of people coming <span class="hint">Only the host sees this</span><textarea id="g-members" maxlength="2000" placeholder="One per line"></textarea></label>
+      <label>Anything we should know <span class="hint">Everyone can read this</span><textarea id="g-note" maxlength="600"></textarea></label>
+      <label>Leader's phone or email <span class="hint">Only the host sees this</span><input id="g-contact" maxlength="100"></label>
+      <div class="btns"><button type="submit" id="g-save">Register group</button><button type="button" class="ghost" id="g-drop" hidden>Remove my group</button></div>
+      <p class="msg" id="g-msg" role="status"></p>
+    </form>
+    <div class="people" id="groupList" style="margin-top:16px"></div>
+  </section>
+
+  <section class="band" id="signin">
+    <h2>Sign-in sheet</h2>
+    <p>For the night itself. Sign in when you arrive, for yourself or your whole group. Names stay with the host; the page only shows totals and group names.</p>
+    <form id="checkForm" novalidate>
+      <label>Night<select id="c-night"></select></label>
+      <fieldset><legend>Who's signing in</legend><div class="opts">
+        <label><input type="radio" name="kind" value="person" checked>Just me</label>
+        <label><input type="radio" name="kind" value="group">A group</label></div></fieldset>
+      <label id="c-pickWrap" hidden>Registered group<select id="c-group"></select></label>
+      <label><span id="c-nameLabel">Your name</span><input id="c-name" maxlength="80"></label>
+      <div id="c-groupBits" class="two" hidden>
+        <label>How many are here<input id="c-count" type="number" inputmode="numeric" min="1" max="500"></label>
+        <label>Names <span class="hint">Optional</span><textarea id="c-members" maxlength="2000" placeholder="One per line"></textarea></label>
+      </div>
+      <label class="check"><input id="c-first" type="checkbox"><span id="c-firstLabel">This is my first time here</span></label>
+      <label>Phone or email <span class="hint">Optional</span><input id="c-contact" maxlength="100"></label>
+      <label>How can we pray for you? <span class="hint">Optional. Only the host sees this</span><textarea id="c-prayer" maxlength="800"></textarea></label>
+      <div class="btns"><button type="submit" id="c-save">Sign in</button></div>
+      <p class="msg" id="c-msg" role="status"></p>
+      <p class="count" id="c-sum"></p>
+    </form>
+  </section>
+
+  <section class="band" id="nights-band">
+    <h2>Every night coming up</h2>
+    <p>Ivan hosts and teaches unless a night says otherwise. Start times will be added once they're set.</p>
+    <div class="legend" id="legend"></div>
+    <div id="nights"></div>
+  </section>
+
+  <section class="band" id="people-band">
+    <h2>Who's plugged in</h2>
+    <p>Everyone who has signed up, with what they'd bring.</p>
+    <div class="people" id="people"></div>
+  </section>
+
+  <section class="band" id="ask">
+    <h2>Questions? Ask Ivan</h2>
+    <p>Feel free to reach out, or put in a request here. Only Ivan sees it.</p>
+    <form id="askForm" novalidate>
+      <div class="two">
+        <label>Your name<input id="q-name" maxlength="60" autocomplete="name"></label>
+        <label>Phone or email <span class="hint">So Ivan can reply</span><input id="q-contact" maxlength="100"></label>
+        <label>What it's about<select id="q-topic"><option>Question</option><option>Request</option><option>Worship team</option><option>Preaching or teaching</option><option>Coffee and hospitality</option><option>Prayer</option></select></label>
+      </div>
+      <label>Your message<textarea id="q-message" maxlength="2000"></textarea></label>
+      <div class="btns"><button type="submit" id="q-save">Send to Ivan</button></div>
+      <p class="msg" id="q-msg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="band" id="host">
+    <h2>Host login</h2>
+    <p>For Ivan. See contact details, the sign-in sheet and questions.</p>
+    <form id="loginForm">
+      <div class="two"><label>Email<input id="l-email" type="email" autocomplete="username"></label>
+      <label>Password<input id="l-pass" type="password" autocomplete="current-password"></label></div>
+      <div class="btns"><button type="submit" id="l-save">Log in</button></div>
+      <p class="msg" id="l-msg" role="status"></p>
+    </form>
+    <div id="dash" class="wide" hidden>
+      <div class="btns"><button type="button" class="ghost small" id="d-refresh">Refresh</button><button type="button" class="ghost small" id="d-out">Log out</button></div>
+      <p class="msg" id="d-msg" role="status"></p>
+      <div><h3>Questions and requests</h3><div class="people" id="d-req"></div></div>
+      <div><h3>Sign-in sheet</h3><label>Night<select id="d-night"></select></label><p class="count" id="d-sum"></p><div class="people" id="d-check"></div></div>
+      <div><h3>Groups</h3><div class="people" id="d-groups"></div></div>
+      <div><h3>People plugged in</h3><div class="people" id="d-people"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <b>The heart of the night:</b> encounter the Lord, have fellowship with Him, then go and do what He says.
+</div></footer>
+
+<script>
+{
+// The key below is Supabase's public browser key. Private data is only returned to the logged-in host.
+const URL_ = "https://qtqkxblqlrwgpulnktbs.supabase.co", KEY = "sb_publishable_ISkptLoaTW9NuWYt-33bfQ_r8ENJAR4";
+const NIGHTS = [
+  {date:"2027-02-05", host:"Ivan", teaching:"Ivan", note:"Living ready for the King's return"},
+  {date:"2027-03-05", host:"Ivan", teaching:"Ivan"},
+  {date:"2027-04-02", host:"Ivan", teaching:"Ivan"},
+  {date:"2027-05-07", host:"Ivan", teaching:"Ivan"},
+  {date:"2027-06-04", host:"Ivan", teaching:"Ivan"}
+];
+const AREAS = [
+  {id:"worship", label:"Worship", col:"#ff6b4a", box:"m-worship"},
+  {id:"preach", label:"Preaching and teaching", col:"#4a0f22", box:"m-preach"},
+  {id:"prayer", label:"Prayer", col:"#c2185b", box:"m-prayer"},
+  {id:"coffee", label:"Coffee and hospitality", col:"#a0522d", box:"m-coffee"},
+  {id:"setup", label:"Setup and welcome", col:"#e0a39a", box:"m-other"},
+  {id:"tech", label:"Sound and slides", col:"#b98a93", box:"m-other"},
+  {id:"coming", label:"Just coming", col:"#d9c3c8"}
+];
+const FIELDS = ["name","church","w-part","w-inst","w-team","w-songs","p-word","p-len","p-exp","pr-for","c-offer","o-skill","heart","contact"];
+const TOP = ["name","church","heart","contact"];
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2,"0");
+const t = new Date(), today = `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+const nights = NIGHTS.filter(n => n.date >= today);
+const fmt = (d, o) => new Date(d + "T12:00:00").toLocaleDateString(undefined, o);
+const areaOf = id => AREAS.find(a => a.id === id);
+const val = i => $(i).value.trim();
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v){ try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch {} }
+};
+let people = {}, groups = [], mine = store.get("ff-mine"), myGroup = store.get("ff-group"), me = mine?.id, mineData = null, groupData = null;
+let token = null, view = nights[0]?.date;
+
+async function rpc(fn, args = {}, auth){
+  const r = await fetch(`${URL_}/rest/v1/rpc/${fn}`, {method:"POST", headers:{apikey:KEY, "Content-Type":"application/json", ...(auth ? {Authorization:"Bearer " + auth} : {})}, body:JSON.stringify(args)});
+  const body = await r.json().catch(() => null);
+  if (!r.ok) throw Object.assign(new Error(body?.message || "Request failed"), {status:r.status});
+  return body;
+}
+
+const checks = (pre, items) => items.map(([v, l]) => `<label><input type="checkbox" id="${pre}${v}" value="${v}">${esc(l)}</label>`).join("");
+const areaItems = AREAS.map(a => [a.id, a.label]);
+const nightItems = nights.map(n => [n.date, fmt(n.date,{month:"long",day:"numeric",year:"numeric"})]);
+$("areas").innerHTML = checks("a-", areaItems); $("gAreas").innerHTML = checks("ga-", areaItems);
+$("nightOpts").innerHTML = checks("n-", nightItems); $("gNights").innerHTML = checks("gn-", nightItems);
+$("legend").innerHTML = AREAS.map(a => `<span><i style="background:${a.col}"></i>${a.label}</span>`).join("");
+$("pick").innerHTML = nights.map(n => `<button type="button" class="ghost" data-view="${n.date}">${esc(fmt(n.date,{month:"short",day:"numeric"}))}</button>`).join("");
+const options = list => list.map(n => `<option value="${n.date}">${esc(fmt(n.date,{weekday:"long",month:"long",day:"numeric"}))}</option>`).join("");
+$("c-night").innerHTML = options(nights);
+$("d-night").innerHTML = options(NIGHTS);
+if (view) $("d-night").value = view;
+const picked = (pre, items) => items.map(x => x[0]).filter(v => $(pre + v).checked);
+
+function showBoxes(){
+  const on = new Set(AREAS.filter(a => $("a-"+a.id).checked).map(a => a.box).filter(Boolean));
+  ["m-worship","m-preach","m-prayer","m-coffee","m-other"].forEach(b => $(b).hidden = !on.has(b));
+}
+const areasOn = p => (p.areas || []);
+function onNight(date){
+  const out = {}; AREAS.forEach(a => out[a.id] = []);
+  for (const [id, p] of Object.entries(people)) if (p.nights?.includes(date)) areasOn(p).forEach(a => out[a]?.push(id));
+  return out;
+}
+const nameOf = id => people[id]?.name || "Someone";
+const chips = ids => ids.length ? `<div class="chips">${ids.map(id => `<span class="chip${id===me?" me":""}">${esc(nameOf(id))}${id===me?" (you)":""}</span>`).join("")}</div>` : `<p class="empty">Nobody yet</p>`;
+
+function renderNext(){
+  const n = nights.find(x => x.date === view) || nights[0];
+  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === n?.date));
+  if (!n){ $("next").innerHTML = `<h2>No nights scheduled yet</h2>`; return; }
+  const g = onNight(n.date);
+  $("next").innerHTML = `
+    <span class="tag">${n.date === nights[0].date ? "Next night" : "Coming up"}</span>
+    <h2>${esc(fmt(n.date,{weekday:"long",month:"long",day:"numeric"}))}</h2>
+    <div class="sub">Neighbors and Nations Church${n.note ? " · " + esc(n.note) : ""}</div>
+    <div class="roles">
+      <div class="role"><h3>Hosting and teaching</h3><div class="chips"><span class="chip lead">${esc(n.host)} · host</span><span class="chip lead">${esc(n.teaching)} · teaching</span></div></div>
+      ${AREAS.map(a => `<div class="role"><h3>${a.label}<b>${g[a.id].length}</b></h3>${chips(g[a.id])}</div>`).join("")}
+    </div>`;
+}
+function renderNights(){
+  $("nights").innerHTML = nights.map(n => {
+    const g = onNight(n.date);
+    const total = AREAS.reduce((s,a) => s + g[a.id].length, 0);
+    const bar = AREAS.map(a => g[a.id].length ? `<i style="width:${g[a.id].length/total*100}%;background:${a.col}" title="${a.label}: ${g[a.id].length}"></i>` : "").join("");
+    const all = new Set(AREAS.flatMap(a => g[a.id]));
+    const serving = new Set(AREAS.filter(a => a.id !== "coming").flatMap(a => g[a.id]));
+    const gaps = ["worship"].filter(a => !g[a].length).map(a => areaOf(a).label.toLowerCase());
+    return `<div class="night">
+      <div class="d">${esc(fmt(n.date,{month:"short",day:"numeric"}))}<small>${esc(fmt(n.date,{weekday:"long",year:"numeric"}))}</small></div>
+      <div><div style="font-weight:600">Host ${esc(n.host)} · Teaching ${esc(n.teaching)}${n.note ? " · " + esc(n.note) : ""}</div>
+        <div class="bar">${bar}</div>
+        <div class="count">${all.size} plugged in · ${serving.size} serving${gaps.length ? " · still need " + gaps.join(" and ") : ""}</div></div>
+    </div>`;
+  }).join("");
+}
+function renderPeople(){
+  const ids = Object.keys(people).filter(id => areasOn(people[id]).length);
+  if (!ids.length){ $("people").innerHTML = `<p class="empty">No one has signed up yet. Be the first.</p>`; return; }
+  ids.sort((a,b) => (a===me ? -1 : b===me ? 1 : nameOf(a).localeCompare(nameOf(b))));
+  $("people").innerHTML = ids.map(id => {
+    const p = people[id], d = p.details || {};
+    const row = (k, v) => v ? `<div><div class="k">${k}</div><p>${esc(v).replace(/\n/g,"<br>")}</p></div>` : "";
+    const nts = (p.nights || []).filter(x => x >= today).sort().map(x => fmt(x,{month:"short",day:"numeric"})).join(", ");
+    return `<div class="card">
+      <h3>${esc(nameOf(id))}${id===me ? " (you)" : ""}</h3>
+      ${p.church ? `<div class="k">${esc(p.church)}</div>` : ""}
+      <div class="chips">${areasOn(p).map(a => areaOf(a) ? `<span class="chip">${areaOf(a).label}</span>` : "").join("")}</div>
+      ${row("Nights", nts)}
+      ${row("Worship", [d["w-part"], d["w-inst"], d["w-team"]].filter(Boolean).join(" · "))}
+      ${row("Songs", d["w-songs"])}
+      ${row("Word on their heart", d["p-word"])}
+      ${row("Length", d["p-len"])}
+      ${row("Preached or taught", d["p-exp"])}
+      ${row("Praying for", d["pr-for"])}
+      ${row("Can offer", d["c-offer"])}
+      ${row("Good at", d["o-skill"])}
+      ${p.heart ? `<blockquote>${esc(p.heart).replace(/\n/g,"<br>")}</blockquote>` : ""}
+    </div>`;
+  }).join("");
+}
+function render(){ renderNext(); renderNights(); renderPeople(); }
+
+
+const row = (k, v) => v ? `<div><div class="k">${k}</div><p>${esc(v).replace(/\n/g,"<br>")}</p></div>` : "";
+const areaChips = list => `<div class="chips">${(list || []).map(a => areaOf(a) ? `<span class="chip">${areaOf(a).label}</span>` : "").join("")}</div>`;
+const nightText = list => (list || []).slice().sort().map(x => fmt(x,{month:"short",day:"numeric"})).join(", ");
+function renderGroups(){
+  $("groupList").innerHTML = groups.length ? groups.map(g => `<div class="card"><h3>${esc(g.name)}${g.id === myGroup?.id ? " (yours)" : ""}</h3><div class="k">Led by ${esc(g.leader)}${g.church ? " · " + esc(g.church) : ""}${g.size ? " · about " + g.size : ""}</div>${areaChips(g.areas)}${row("Nights", nightText(g.nights))}${row("Note", g.note)}</div>`).join("") : `<p class="empty">No groups registered yet.</p>`;
+  const keep = $("c-group").value;
+  $("c-group").innerHTML = `<option value="">Not registered yet</option>` + groups.map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("");
+  $("c-group").value = groups.some(g => g.id === keep) ? keep : "";
+}
+async function load(){
+  const [r, g] = await Promise.all([rpc("ff_roster"), rpc("ff_groups_public")]);
+  people = Object.fromEntries(r.map(p => [p.id, p])); groups = g;
+  render(); renderGroups();
+}
+async function summary(){
+  if (!$("c-night").value) return;
+  try { const s = (await rpc("ff_checkin_summary", {p_night:$("c-night").value}))[0];
+    $("c-sum").textContent = `${s.people} signed in for this night${s.groups.length ? " · Groups: " + s.groups.join(", ") : ""}`;
+  } catch { $("c-sum").textContent = ""; }
+}
+
+function fillMine(p){
+  mineData = p; const d = p?.details || {};
+  AREAS.forEach(a => $("a-"+a.id).checked = !!p?.areas?.includes(a.id));
+  nights.forEach(n => $("n-"+n.date).checked = !!p?.nights?.includes(n.date));
+  FIELDS.forEach(f => $(f).value = (TOP.includes(f) ? p?.[f] : d[f]) || "");
+  $("drop").hidden = !p; $("save").textContent = p ? "Save changes" : "Save"; showBoxes();
+}
+const G = ["name","leader","church","size","members","note","contact"];
+function fillGroup(g){
+  groupData = g; G.forEach(f => $("g-"+f).value = g?.[f] ?? "");
+  AREAS.forEach(a => $("ga-"+a.id).checked = !!g?.areas?.includes(a.id));
+  nights.forEach(n => $("gn-"+n.date).checked = !!g?.nights?.includes(n.date));
+  $("g-drop").hidden = !g; $("g-save").textContent = g ? "Save changes" : "Register group";
+}
+// Runs an action with its button disabled and reports failure next to the form.
+async function act(btn, msg, fn){
+  if ($(btn).disabled) return;
+  $(btn).disabled = true; $(msg).textContent = "Saving…";
+  try { $(msg).textContent = await fn(); }
+  catch (e) { $(msg).textContent = e.friendly ? e.message : "That didn't go through. Check your connection and try again."; }
+  finally { $(btn).disabled = false; }
+}
+const need = (ok, text) => { if (!ok) throw Object.assign(new Error(text), {friendly:true}); };
+const range = i => { const v = val(i); need(!v || (/^\d+$/.test(v) && +v >= 1 && +v <= 500), "Enter a number of people from 1 to 500."); return v; };
+const refresh = () => load().catch(() => {});
+
+$("areas").addEventListener("change", showBoxes);
+$("pick").addEventListener("click", ev => { const b = ev.target.closest("[data-view]"); if (b){ view = b.dataset.view; renderNext(); } });
+
+$("plug").addEventListener("submit", ev => { ev.preventDefault(); act("save", "msg", async () => {
+  const areas = picked("a-", areaItems), nts = picked("n-", nightItems);
+  need(val("name"), "Add your name."); need(areas.length, "Pick at least one place to serve, or Just coming."); need(nts.length, "Pick at least one night you can make.");
+  const details = {}; FIELDS.filter(f => !TOP.includes(f)).forEach(f => { if (val(f)) details[f] = val(f); });
+  const p = {areas, nights:[...(mineData?.nights || []).filter(x => x < today), ...nts], details}; TOP.forEach(f => p[f] = val(f));
+  if (mine) need(await rpc("ff_update", {p_id:mine.id, p_token:mine.edit_token, p}), "This sign-up was removed. Reload the page to start a new one.");
+  else { mine = (await rpc("ff_signup", {p}))[0]; me = mine.id; store.set("ff-mine", mine); }
+  mineData = p; $("drop").hidden = false; $("save").textContent = "Save changes"; await refresh();
+  return "Saved. Thank you for plugging in.";
+}); });
+$("drop").addEventListener("click", () => act("drop", "msg", async () => {
+  await rpc("ff_delete", {p_id:mine.id, p_token:mine.edit_token}); mine = null; me = null; store.set("ff-mine", null); fillMine(null); await refresh();
+  return "Your sign-up is removed.";
+}));
+
+$("groupForm").addEventListener("submit", ev => { ev.preventDefault(); act("g-save", "g-msg", async () => {
+  need(val("g-name"), "Add your group's name."); need(val("g-leader"), "Add the leader's name.");
+  const p = {areas:picked("ga-", areaItems), nights:[...(groupData?.nights || []).filter(x => x < today), ...picked("gn-", nightItems)]}; G.forEach(f => p[f] = val("g-"+f)); p.size = range("g-size");
+  need(p.nights.length, "Pick at least one night your group can make.");
+  if (myGroup) need(await rpc("ff_group_update", {p_id:myGroup.id, p_token:myGroup.edit_token, p}), "This group was removed. Reload the page to register again.");
+  else { myGroup = (await rpc("ff_group_create", {p}))[0]; store.set("ff-group", myGroup); }
+  groupData = p; $("g-drop").hidden = false; $("g-save").textContent = "Save changes"; await refresh();
+  return "Your group is registered.";
+}); });
+$("g-drop").addEventListener("click", () => act("g-drop", "g-msg", async () => {
+  await rpc("ff_group_delete", {p_id:myGroup.id, p_token:myGroup.edit_token}); myGroup = null; store.set("ff-group", null); fillGroup(null); await refresh();
+  return "Your group is removed.";
+}));
+
+const kind = () => document.querySelector("[name=kind]:checked").value;
+function showKind(){
+  const g = kind() === "group"; $("c-pickWrap").hidden = $("c-groupBits").hidden = !g;
+  $("c-nameLabel").textContent = g ? "Group name" : "Your name"; $("c-firstLabel").textContent = g ? "This is our first time here" : "This is my first time here";
+}
+document.querySelectorAll("[name=kind]").forEach(r => r.addEventListener("change", showKind));
+$("c-group").addEventListener("change", () => { const g = groups.find(x => x.id === $("c-group").value); if (g){ $("c-name").value = g.name; if (g.size) $("c-count").value = g.size; } });
+$("c-night").addEventListener("change", summary);
+$("checkForm").addEventListener("submit", ev => { ev.preventDefault(); act("c-save", "c-msg", async () => {
+  const g = kind() === "group"; need($("c-night").value, "There's no night to sign in to yet."); need(val("c-name"), g ? "Add the group's name." : "Add your name.");
+  const p = {night:$("c-night").value, kind:kind(), name:val("c-name"), first_time:$("c-first").checked, contact:val("c-contact"), prayer:val("c-prayer")};
+  if (g){ p.headcount = range("c-count"); need(p.headcount, "Add how many people are here."); p.members = val("c-members"); p.group_id = $("c-group").value; }
+  await rpc("ff_checkin", {p}); const night = $("c-night").value; $("checkForm").reset(); $("c-night").value = night; showKind(); await summary();
+  return `${p.name} is signed in. Welcome!`;
+}); });
+
+$("askForm").addEventListener("submit", ev => { ev.preventDefault(); act("q-save", "q-msg", async () => {
+  need(val("q-name"), "Add your name."); need(val("q-message"), "Write your question or request.");
+  await rpc("ff_request", {p:{name:val("q-name"), contact:val("q-contact"), topic:$("q-topic").value, message:val("q-message")}}); $("askForm").reset();
+  return "Sent. Ivan will see it at the next login.";
+}); });
+
+const del = (k, id) => `<button type="button" class="ghost small" data-del="${k}" data-id="${esc(id)}">Delete</button>`;
+const none = s => `<p class="empty">${s}</p>`;
+async function dash(){
+  const [req, sign, grp, chk] = await Promise.all([rpc("ff_admin_requests", {}, token), rpc("ff_admin_signups", {}, token), rpc("ff_admin_groups", {}, token), rpc("ff_admin_checkins", {p_night:$("d-night").value}, token)]);
+  $("d-req").innerHTML = req.map(q => `<div class="card${q.done ? " done" : ""}"><h3>${esc(q.name)}</h3><div class="k">${esc(q.topic)} · ${new Date(q.created_at).toLocaleDateString()}</div>${row("Contact", q.contact)}${row("Message", q.message)}<div class="btns"><button type="button" class="ghost small" data-done="${esc(q.id)}" data-to="${!q.done}">${q.done ? "Reopen" : "Mark done"}</button>${del("request", q.id)}</div></div>`).join("") || none("No questions yet.");
+  $("d-sum").textContent = `${chk.reduce((s,c) => s + c.headcount, 0)} people · ${chk.filter(c => c.first_time).length} first-time sign-ins`;
+  $("d-check").innerHTML = chk.map(c => `<div class="card"><h3>${esc(c.name)}</h3><div class="k">${c.kind === "group" ? "Group of " + c.headcount : "Person"}${c.first_time ? " · first time" : ""}</div>${row("Names", c.members)}${row("Contact", c.contact)}${row("Prayer", c.prayer)}<div class="btns">${del("checkin", c.id)}</div></div>`).join("") || none("Nobody has signed in for this night.");
+  $("d-groups").innerHTML = grp.map(g => `<div class="card"><h3>${esc(g.name)}</h3><div class="k">Led by ${esc(g.leader)}${g.size ? " · about " + g.size : ""}</div>${row("Contact", g.contact)}${row("Names", g.members)}${row("Nights", nightText(g.nights))}<div class="btns">${del("group", g.id)}</div></div>`).join("") || none("No groups yet.");
+  $("d-people").innerHTML = sign.map(p => `<div class="card"><h3>${esc(p.name)}</h3><div class="k">${esc(p.church)}</div>${areaChips(p.areas)}${row("Contact", p.contact)}${row("Nights", nightText(p.nights))}<div class="btns">${del("signup", p.id)}</div></div>`).join("") || none("Nobody yet.");
+}
+function logout(text = ""){ token = null; $("dash").hidden = true; $("loginForm").hidden = false; ["d-req","d-check","d-groups","d-people"].forEach(i => $(i).innerHTML = ""); $("l-msg").textContent = text; }
+async function hostAct(fn){
+  $("d-msg").textContent = "Loading…";
+  try { await fn(); await dash(); $("d-msg").textContent = ""; }
+  catch (e) { if (e.status === 401) logout("Your login ran out. Log in again."); else $("d-msg").textContent = "That didn't go through. Try again."; }
+}
+$("loginForm").addEventListener("submit", ev => { ev.preventDefault(); act("l-save", "l-msg", async () => {
+  const r = await fetch(`${URL_}/auth/v1/token?grant_type=password`, {method:"POST", headers:{apikey:KEY,"Content-Type":"application/json"}, body:JSON.stringify({email:val("l-email"), password:$("l-pass").value})});
+  need(r.ok || r.status >= 500, r.status === 429 ? "Too many tries. Wait a few minutes." : "That email and password didn't match."); if (!r.ok) throw new Error();
+  const s = await r.json(); need(await rpc("ff_is_admin", {}, s.access_token), "That login isn't a First Fridays host.");
+  token = s.access_token; $("l-pass").value = ""; await dash(); $("loginForm").hidden = true; $("dash").hidden = false; return "";
+}); });
+$("d-out").addEventListener("click", () => logout());
+$("d-refresh").addEventListener("click", () => hostAct(async () => {}));
+$("d-night").addEventListener("change", () => hostAct(async () => {}));
+$("dash").addEventListener("click", ev => {
+  const d = ev.target.closest("[data-del]"), q = ev.target.closest("[data-done]");
+  if (d && confirm("Delete this for good?")) hostAct(async () => { await rpc("ff_admin_delete", {p_kind:d.dataset.del, p_id:d.dataset.id}, token); refresh(); summary(); });
+  if (q) hostAct(() => rpc("ff_admin_request_done", {p_id:q.dataset.done, p_done:q.dataset.to === "true"}, token));
+});
+
+showBoxes(); render(); renderGroups(); showKind(); summary();
+load().catch(() => { $("people").innerHTML = $("groupList").innerHTML = none("Couldn't load sign-ups right now. Reload to try again."); });
+if (mine) rpc("ff_get_mine", {p_id:mine.id, p_token:mine.edit_token}).then(r => { if (r[0]) fillMine(r[0]); else { mine = null; me = null; store.set("ff-mine", null); } }).catch(() => { $("msg").textContent = "Couldn't load your sign-up. Reload before making changes."; $("save").disabled = true; });
+if (myGroup) rpc("ff_group_get", {p_id:myGroup.id, p_token:myGroup.edit_token}).then(r => { if (r[0]) fillGroup(r[0]); else { myGroup = null; store.set("ff-group", null); } }).catch(() => { $("g-msg").textContent = "Couldn't load your group. Reload before making changes."; $("g-save").disabled = true; });
+}
+</script>
+</body>
+</html>

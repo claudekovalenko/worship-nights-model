@@ -8,6 +8,7 @@ on:
       - claude/worship-night-vision-r67esk
     paths:
       - index.html
+      - first-fridays/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -29,6 +30,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          cp -r first-fridays _site/first-fridays
           touch _site/.nojekyll
 
       - name: Push the site to gh-pages
