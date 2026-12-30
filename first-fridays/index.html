@@ -133,9 +133,9 @@ button.small{min-height:40px;padding:8px 12px;font-size:14px}
     <h2 style="font-size:32px;margin-bottom:14px">The vision</h2>
     <div class="vision">
       <div><h3>Set apart to meet with God</h3><p>Worship teams come together at Neighbors and Nations for a night given to the presence of God. It isn't a showcase or a concert.</p></div>
-      <div><h3>Organic, but led</h3><p>Ivan hosts, teaches and leads the time unless a night says otherwise. The worship teams choose the songs together. There is a flow, and it can move as the Lord leads.</p></div>
+      <div><h3>Organic, but led</h3><p>Ivan hosts and leads the time. Teaching is shared, so different people can bring the word. The worship teams choose the songs together. There is a flow, and it can move as the Lord leads.</p></div>
       <div><h3>Toward obedience</h3><p>We don't want to stop at "that was amazing." What we hear in His presence is meant to be carried out and done.</p></div>
-      <div><h3>The first message</h3><p>Preparing for the King's coming and living in light of it, from the parables of the minas (Luke 19) and the talents (Matthew 25).</p></div>
+      <div><h3>What Ivan is preparing</h3><p>Preparing for the King's coming and living in light of it, from the parables of the minas (Luke 19) and the talents (Matthew 25).</p></div>
       <div><h3>1040 Coffee</h3><p>1040 Coffee is exploring a coffee bar for these nights. If you'd like to serve, choose Coffee and hospitality when you plug in.</p></div>
     </div>
   </section>
@@ -284,7 +284,7 @@ button.small{min-height:40px;padding:8px 12px;font-size:14px}
 
   <section class="band" id="nights-band">
     <h2>Every night coming up</h2>
-    <p>Ivan hosts and teaches unless a night says otherwise. Start times will be added once they're set.</p>
+    <p>Ivan hosts. Teaching is open to others; choose Preaching and teaching when you plug in. Start times will be added once they're set.</p>
     <div class="legend" id="legend"></div>
     <div id="nights"></div>
   </section>
@@ -340,10 +340,10 @@ button.small{min-height:40px;padding:8px 12px;font-size:14px}
 const URL_ = "https://qtqkxblqlrwgpulnktbs.supabase.co", KEY = "sb_publishable_ISkptLoaTW9NuWYt-33bfQ_r8ENJAR4";
 const NIGHTS = [
   {date:"2027-02-05", host:"Ivan", teaching:"Ivan", note:"Living ready for the King's return"},
-  {date:"2027-03-05", host:"Ivan", teaching:"Ivan"},
-  {date:"2027-04-02", host:"Ivan", teaching:"Ivan"},
-  {date:"2027-05-07", host:"Ivan", teaching:"Ivan"},
-  {date:"2027-06-04", host:"Ivan", teaching:"Ivan"}
+  {date:"2027-03-05", host:"Ivan", teaching:""},
+  {date:"2027-04-02", host:"Ivan", teaching:""},
+  {date:"2027-05-07", host:"Ivan", teaching:""},
+  {date:"2027-06-04", host:"Ivan", teaching:""}
 ];
 const AREAS = [
   {id:"worship", label:"Worship", col:"#ff6b4a", box:"m-worship"},
@@ -414,7 +414,7 @@ function renderNext(){
     <h2>${esc(fmt(n.date,{weekday:"long",month:"long",day:"numeric"}))}</h2>
     <div class="sub">Neighbors and Nations Church${n.note ? " · " + esc(n.note) : ""}</div>
     <div class="roles">
-      <div class="role"><h3>Hosting and teaching</h3><div class="chips"><span class="chip lead">${esc(n.host)} · host</span><span class="chip lead">${esc(n.teaching)} · teaching</span></div></div>
+      <div class="role"><h3>Hosting and teaching</h3><div class="chips"><span class="chip lead">${esc(n.host)} · host</span>${n.teaching ? `<span class="chip lead">${esc(n.teaching)} · teaching</span>` : `<span class="chip">Teaching open</span>`}</div></div>
       ${AREAS.map(a => `<div class="role"><h3>${a.label}<b>${g[a.id].length}</b></h3>${chips(g[a.id])}</div>`).join("")}
     </div>`;
 }
@@ -425,10 +425,10 @@ function renderNights(){
     const bar = AREAS.map(a => g[a.id].length ? `<i style="width:${g[a.id].length/total*100}%;background:${a.col}" title="${a.label}: ${g[a.id].length}"></i>` : "").join("");
     const all = new Set(AREAS.flatMap(a => g[a.id]));
     const serving = new Set(AREAS.filter(a => a.id !== "coming").flatMap(a => g[a.id]));
-    const gaps = ["worship"].filter(a => !g[a].length).map(a => areaOf(a).label.toLowerCase());
+    const gaps = ["worship","preach"].filter(a => !g[a].length && !(a === "preach" && n.teaching)).map(a => areaOf(a).label.toLowerCase());
     return `<div class="night">
       <div class="d">${esc(fmt(n.date,{month:"short",day:"numeric"}))}<small>${esc(fmt(n.date,{weekday:"long",year:"numeric"}))}</small></div>
-      <div><div style="font-weight:600">Host ${esc(n.host)} · Teaching ${esc(n.teaching)}${n.note ? " · " + esc(n.note) : ""}</div>
+      <div><div style="font-weight:600">Host ${esc(n.host)} · ${n.teaching ? "Teaching " + esc(n.teaching) : "Teaching open"}${n.note ? " · " + esc(n.note) : ""}</div>
         <div class="bar">${bar}</div>
         <div class="count">${all.size} plugged in · ${serving.size} serving${gaps.length ? " · still need " + gaps.join(" and ") : ""}</div></div>
     </div>`;
